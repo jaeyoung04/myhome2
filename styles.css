@@ -1,0 +1,284 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pretendard', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* 고정 네비게이션 헤더 */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    z-index: 1000;
+    transition: background-color 0.4s, border-bottom 0.4s;
+    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+/* 스크롤 시 헤더 흰색 처리 및 깊은 그림자/텍스트 변환 */
+.navbar.scrolled {
+    background: #fff;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.navbar.scrolled * {
+    color: #111 !important;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+}
+.logo .ds {
+    color: #E61919 !important; /* 넵코어스 특유의 Red */
+    margin-right: 6px;
+}
+
+/* GNB 메뉴 */
+.gnb {
+    display: flex;
+    gap: 60px;
+}
+.gnb a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    position: relative;
+    padding: 10px 0;
+}
+
+/* 메뉴 호버 애니메이션 - Red 밑줄 */
+.gnb a:after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: #E61919;
+    transition: width 0.3s;
+}
+.gnb a:hover:after {
+    width: 100%;
+}
+
+.utils {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+.lang {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.lang span.active {
+    color: #E61919 !important; /* 활성화된 언어 Red 표시 */
+}
+
+.hamburger {
+    width: 32px;
+    height: 22px;
+    position: relative;
+    cursor: pointer;
+}
+.hamburger span {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transition: background 0.3s;
+}
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 10px; }
+.hamburger span:nth-child(3) { top: 20px; }
+.navbar.scrolled .hamburger span { background: #111; }
+
+/* ---------------- Hero Section & Slides ---------------- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.45); /* 영상을 덮는 어두운 필름 */
+    z-index: 3;
+}
+
+.slide-item {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+.slide-item.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* 실제 영상이 불가능하므로, 영상 느낌의 우주/지구/방산 고해상도 Unsplash 스냅샷 사용 */
+.slide1 { background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2672&auto=format&fit=crop'); }
+.slide2 { background-image: url('https://images.unsplash.com/photo-1540866225557-9e4c58100c67?q=80&w=2672&auto=format&fit=crop'); }
+.slide3 { background-image: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2672&auto=format&fit=crop'); }
+
+.slide-content-wrap {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: 0 10%; /* 좌측 정렬 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 슬라이더 인디케이터 (상단 타이틀 위쪽) */
+.slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    font-weight: 500;
+}
+.slider-controls .arrow {
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 20px;
+    color: #fff;
+    transition: color 0.3s;
+}
+.slider-controls .arrow:hover { color: #E61919; }
+
+.progress-line {
+    width: 45px;
+    height: 2px;
+    background: rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+}
+.progress-line-inner {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: #E61919;
+    transition: width 0.4s ease;
+}
+
+/* 슬라이드 텍스트 페이드 업 애니메이션 (활성화 상태일때만 등장) */
+.slide-text {
+    transform: translateY(40px);
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s, opacity 1.2s ease 0.3s;
+}
+.slide-item.active .slide-text {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.slide-text h2 {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.slide-text p {
+    font-size: 24px;
+    font-weight: 400;
+    color: #eaeaea;
+    letter-spacing: -0.5px;
+}
+
+/* 우측 하단 SCROLL 애니메이션 라인 */
+.scroll-indicator {
+    position: absolute;
+    right: 5%;
+    bottom: 0px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.scroll-indicator span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transform: rotate(90deg);
+    margin-bottom: 30px;
+    color: #fff;
+}
+.scroll-line {
+    width: 1px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+}
+.scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 25px;
+    background: #fff;
+    animation: scrollDrop 2s infinite cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes scrollDrop {
+    0% { top: -25px; opacity: 1;}
+    80% { top: 80px; opacity: 1;}
+    100% { top: 80px; opacity: 0;}
+}
+
+/* Section 2 Dummy (헤더 흰색 변환 확인용) */
+.section {
+    padding: 150px 10%;
+    background: #fff;
+    color: #111;
+    height: 100vh;
+}
+.sec-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+.test-cards {
+    display: flex; gap: 30px;
+}
+.card {
+    flex: 1; padding: 50px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee;
+}
+.card h3 { font-size: 24px; color: #E61919; margin-bottom: 20px;}
